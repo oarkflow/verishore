@@ -6,109 +6,103 @@
 
 .App {
   min-height: 100vh;
+  background: #0a0a0b;
 }
 
-/* Smooth Scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom Animations */
-@keyframes fade-in {
+/* Hero Specific Animations */
+@keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateX(-50px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
   }
-  50% {
-    transform: translateY(-10px);
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.8s ease-out forwards;
+.slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+.slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
 }
 
-/* Button Transitions */
-button {
-  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+/* Parallax Effect */
+.parallax {
+  transform: translateZ(0);
+  will-change: transform;
 }
 
-button:hover {
-  transform: translateY(-2px);
-}
-
-button:active {
-  transform: translateY(0);
+/* Magnetic Effect on Hover */
+.magnetic {
+  transition: transform 0.2s ease;
 }
 
 /* Card Hover Effects */
-.group:hover {
-  transform: translateY(-4px);
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Link Transitions */
-a {
-  transition: color 0.2s ease;
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
 }
 
-/* Image Transitions */
-img {
-  transition: transform 0.5s ease;
+/* Reveal Animation */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-/* Selection Styling */
-::selection {
-  background-color: #10b981;
-  color: white;
+.reveal {
+  animation: reveal 1s ease-out forwards;
 }
 
-::-moz-selection {
-  background-color: #10b981;
-  color: white;
+/* Grid Pattern Background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(20, 184, 166, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 184, 166, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
 }
 
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 10px;
+/* Spotlight Effect */
+.spotlight {
+  position: relative;
+  overflow: hidden;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.spotlight::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
-}
-
-/* Focus States */
-input:focus,
-textarea:focus {
-  outline: none;
-  border-color: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Smooth Transitions for Interactive Elements */
-.transition-all {
-  transition-property: background-color, border-color, transform, box-shadow;
+.spotlight:hover::after {
+  opacity: 1;
 }
